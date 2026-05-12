@@ -1,26 +1,40 @@
 # Paper to HTML
 
-Turn dense research papers into polished, Apple-inspired, single-file `index.html` explainers with Chinese-first narration, full LaTeX support, reproducibility-oriented experiment breakdowns, and sharp reviewer-style commentary.
+> Turn dense research papers into polished, Apple-inspired, single-file `index.html` explainers with Chinese-first narration, full LaTeX support, reproducibility-oriented experiment breakdowns, and sharp reviewer-style commentary.
 
-This repository contains a Codex skill designed for people who want more than a shallow paper summary. It aims to produce a study-grade HTML page that is visually refined, technically faithful, and useful for both understanding and partial reproduction.
+![Skill](https://img.shields.io/badge/Codex-Skill-black)
+![Output](https://img.shields.io/badge/output-single--file%20index.html-blue)
+![Focus](https://img.shields.io/badge/focus-paper%20understanding%20%2B%20reproducibility-green)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-## Why People Like It
+`paper-to-html` is a Codex skill for people who want more than a shallow paper summary. It is built to produce a study-grade HTML page that is visually refined, technically faithful, and useful for both understanding and partial reproduction.
 
-Most paper prompts produce:
+## At a Glance
 
-- a short abstract rewrite
+- Turn one paper into one polished `index.html`
+- Explain the paper mostly in Chinese while preserving formulas and technical terms
+- Render both block math and inline math with LaTeX support
+- Reconstruct experiments from the main paper and appendix
+- Add reviewer-style strengths, weaknesses, and improvement directions
+- Keep the result shareable as a standalone webpage
+
+## Why It Stands Out
+
+Most paper prompts stop at:
+
+- abstract rewrites
 - a few contribution bullets
-- vague opinions
-- almost no reproducibility detail
+- metric snapshots
+- vague praise or vague criticism
 
 `paper-to-html` pushes much further:
 
-- motivation is explained clearly
-- formulas and derivations are preserved
+- motivation is unpacked clearly
+- notation and derivations are preserved
 - experiments are reconstructed systematically
-- baselines and ablations are organized cleanly
-- critique is specific and reviewer-like
-- the final result is a shareable standalone HTML page
+- baselines and ablations are organized for comparison
+- critique is specific and evidence-based
+- the final artifact is a page you can actually study or share
 
 ## What It Produces
 
@@ -34,15 +48,14 @@ When triggered, the skill tells Codex to generate:
 - results, baselines, insights, and limitations
 - a genuinely sharp reviewer-style commentary section
 
-## Best Use Cases
+## Who It Is For
 
-- arXiv papers
-- conference papers with appendices
-- method / system / model papers with equations and experiments
-- personal research notes you want to keep as polished webpages
-- paper-reading groups that want something more visual than markdown
+- researchers and students reading ML / AI / CS papers
+- people building shareable paper notes
+- paper-reading groups that want something richer than markdown
+- anyone who wants both presentation quality and technical depth
 
-## Not The Right Tool For
+## Who It Is Not For
 
 This skill is usually the wrong choice when you only need:
 
@@ -82,7 +95,7 @@ Best inputs:
 - the full PDF
 - an arXiv link plus appendix
 - pasted sections with figures/tables
-- any extra reproduction notes you already have
+- extra reproduction notes if you have them
 
 ## Example Prompts
 
@@ -106,49 +119,30 @@ $paper-to-html
 - 缺失的复现关键信息明确标注
 ```
 
-## What Makes The Output Better
+## Suggested Showcase For The Repo Page
 
-The skill is opinionated in a useful way. It pushes Codex to:
+If you want this repository to feel more alive on GitHub, add these assets later:
+
+- `docs/preview-hero.png`: generated page hero section
+- `docs/preview-math.png`: formula-heavy section
+- `docs/preview-results.png`: experiment comparison section
+- one before/after example: raw paper vs generated page
+
+Recommended placement:
+
+- one hero screenshot near the top of the README
+- one compact gallery under a `Showcase` section
+- one linked sample output in a future `examples/outputs/` folder
+
+## Why The Output Is Better
+
+The skill is intentionally opinionated. It pushes Codex to:
 
 - explain the paper in layers: intuition first, formalism second, implementation details third
 - preserve notation and mathematical coherence instead of flattening everything into prose
 - extract experiment details from appendices rather than ignoring them
 - distinguish paper claims from reviewer commentary
 - keep the deliverable as one polished file instead of a scattered scaffold
-
-## Repository Layout
-
-```text
-paper-to-html/
-|-- README.md
-|-- LICENSE
-|-- RELEASE_NOTES.md
-|-- examples/
-|   `-- prompts.md
-`-- paper-to-html/
-    |-- SKILL.md
-    `-- agents/
-        `-- openai.yaml
-```
-
-## Demo Ideas For Your GitHub Page
-
-To make the repo easier to adopt and more shareable, add these when you publish:
-
-- one screenshot of a generated page hero section
-- one screenshot of a math-heavy section
-- one screenshot of the experiment comparison section
-- one real before/after example: raw paper vs generated page
-
-If you want, I can help generate these assets next.
-
-## Tips For Best Results
-
-- Give Codex the appendix whenever possible.
-- If the paper has key figures or tables, provide the PDF rather than a scraped abstract page.
-- If reproducibility matters, explicitly ask for hyperparameters, prompts, datasets, and evaluation settings.
-- If you want a calmer aesthetic, say so.
-- If figures cannot be embedded, ask for labeled placeholders.
 
 ## Trigger Examples
 
@@ -168,7 +162,7 @@ Requests that usually should not activate it:
 
 ### Does it only work for ML papers?
 
-No. It is strongest on papers with equations, experiments, and appendix detail, but it can also work for many CS, AI, systems, HCI, and quantitative research papers.
+No. It is strongest on papers with equations, experiments, and appendix detail, but it can also work for many CS, AI, systems, HCI, and other quantitative research papers.
 
 ### Does it generate a full website project?
 
@@ -180,14 +174,31 @@ No. If figures cannot be embedded directly, the skill instructs Codex to create 
 
 ### Does it support inline LaTeX properly?
 
-That is one of the core constraints. The skill explicitly tells Codex to preserve inline math and avoid awkward line breaks.
+Yes. That is one of the core constraints. The skill explicitly tells Codex to preserve inline math and avoid awkward line breaks.
+
+## Repository Layout
+
+```text
+paper-to-html/
+|-- .gitignore
+|-- LICENSE
+|-- README.md
+|-- RELEASE_NOTES.md
+|-- GITHUB_LAUNCH_KIT.md
+|-- examples/
+|   `-- prompts.md
+`-- paper-to-html/
+    |-- SKILL.md
+    `-- agents/
+        `-- openai.yaml
+```
 
 ## Roadmap
 
 - add a screenshot-based showcase section
 - add example outputs for one classic paper and one recent LLM paper
 - add variants for calmer visual design vs more animated visual design
-- add a companion skill for converting the generated HTML into deployable static pages
+- add a companion skill for turning generated HTML into a deployable static page
 
 ## Contributing
 
