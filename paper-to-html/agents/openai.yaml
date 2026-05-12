@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper to HTML"
+  short_description: "Turn research papers into polished single-file HTML explainers"
+  default_prompt: "Use $paper-to-html to transform this paper into a single complete index.html with Chinese-first explanation, full LaTeX rendering, detailed experiments, and sharp reviewer-style commentary."
